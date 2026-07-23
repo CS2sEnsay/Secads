@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>freeSensay Store</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+margin:0;
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+
+/* частицы */
+
+.particle{
+position:fixed;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+opacity:.7;
+animation:move 8s linear infinite;
+}
+
+@keyframes move{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-20vh);
+}
+}
+
+
+/* логотип */
+
+.logo{
+position:fixed;
+top:20px;
+right:25px;
+font-size:28px;
+font-weight:bold;
+color:#00c3ff;
+text-shadow:0 0 20px #00c3ff;
+z-index:10;
+}
+
+
+
+/* вход */
+
+.login{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+
+.box{
+background:#111;
+padding:40px;
+border-radius:25px;
+width:350px;
+text-align:center;
+box-shadow:0 0 40px #00aaff;
+}
+
+
+input{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+background:#222;
+color:white;
+}
+
+
+button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:#00aaff;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+
+button:hover{
+background:white;
+color:#00aaff;
+transform:scale(1.05);
+}
+
+
+
+/* магазин */
+
+
+#store{
+display:none;
+}
+
+
+header{
+text-align:center;
+padding:50px;
+}
+
+
+h1{
+font-size:45px;
+color:#00aaff;
+text-shadow:0 0 25px #00aaff;
+}
+
+
+.games{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:30px;
+}
+
+
+.card{
+background:linear-gradient(145deg,#111,#222);
+padding:20px;
+border-radius:20px;
+transition:.4s;
+box-shadow:0 0 15px black;
+}
+
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px #00aaff;
+}
+
+
+.image{
+height:130px;
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:50px;
+background:linear-gradient(135deg,#00aaff,#111);
+}
+
+
+.cart{
+position:fixed;
+left:20px;
+top:20px;
+background:#111;
+padding:15px;
+border-radius:15px;
+border:1px solid #00aaff;
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="logo">freeSensay</div>
+
+
+<div class="login" id="login">
+
+<div class="box">
+
+<h1>🎮 Вход</h1>
+
+<input id="name" placeholder="Логин">
+
+<input id="pass" placeholder="Пароль">
+
+
+<button onclick="enter()">
+Войти
+</button>
+
+<p>
+Можно написать что угодно 🙂 
+</p>
+
+</div>
+
+</div>
+
+
+
+<div id="store">
+
+
+<div class="cart">
+🛒  Корзина: <span id="count">0</span>
+</div>
+
+
+<header>
+
+<h1>
+Steam Game Store
+</h1>
+
+<p>
+Добро пожаловать в магазин игр
+</p>
+
+</header>
+
+
+<div class="games" id="games"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+// частицы
+
+for(let i=0;i<100;i++){
+
+let p=document.createElement("div");
+
+p.className="particle";
+
+p.style.left=Math.random()*100+"%";
+
+p.style.animationDuration=
+3+Math.random()*8+"s";
+
+p.style.animationDelay=
+Math.random()*5+"s";
+
+document.body.appendChild(p);
+
+}
+
+
+
+// вход
+
+function enter(){
+
+let login=document.getElementById("login");
+
+let store=document.getElementById("store");
+
+login.style.display="none";
+
+store.style.display="block";
+
+}
+
+
+
+// игры
+
+
+let games=[
+
+"Cyberpunk 2077",
+"Minecraft",
+"GTA V",
+"Red Dead Redemption 2",
+"Counter Strike 2",
+"Terraria",
+"Rust",
+"ARK Survival",
+"The Witcher 3",
+"Elden Ring",
+"Hogwarts Legacy",
+"Forza Horizon",
+"Need For Speed",
+"FIFA 26",
+"Resident Evil",
+"Portal 2",
+"Half Life",
+"Among Us",
+"Fall Guys",
+"Apex Legends"
+
+];
+
+
+while(games.length<100){
+
+games.push(
+"Steam Game "+(games.length+1)
+);
+
+}
+
+
+let box=document.getElementById("games");
+
+
+let cart=0;
+
+
+games.forEach((game,i)=>{
+
+
+box.innerHTML+=`
+
+<div class="card">
+
+<div class="image">
+🎮
+</div>
+
+
+<h2>${game}</h2>
+
+
+<p>
+Лучшая игра Steam
+</p>
+
+
+<h3>
+${299+i} ₽
+</h3>
+
+
+<button onclick="add()">
+Купить
+</button>
+
+
+</div>
+
+`;
+
+});
+
+
+function add(){
+
+cart++;
+
+document.getElementById("count").innerHTML=cart;
+
+}
+
+
+</script>
+
+
+</body>
+</html>
